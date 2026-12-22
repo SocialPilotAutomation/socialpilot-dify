@@ -1,0 +1,51 @@
+identity:
+  name: holiday_list
+  author: socialpilotautomation
+  label:
+    en_US: Holiday Calendar
+    zh_Hans: Holiday Calendar
+description:
+  human:
+    en_US: Returns holidays from SocialPilot's holiday calendar for a date range, with name, date and description. Good for
+      planning themed posts.
+    zh_Hans: Returns holidays from SocialPilot's holiday calendar for a date range, with name, date and description. Good
+      for planning themed posts.
+  llm: Returns holidays from SocialPilot's holiday calendar for a date range, with name, date and description. Good for planning
+    themed posts.
+parameters:
+- name: start_date
+  type: string
+  required: true
+  label:
+    en_US: Start date
+    zh_Hans: Start date
+  human_description:
+    en_US: Start date in YYYY-MM-DD format.
+    zh_Hans: Start date in YYYY-MM-DD format.
+  llm_description: Start date in YYYY-MM-DD format.
+  form: llm
+- name: end_date
+  type: string
+  required: true
+  label:
+    en_US: End date
+    zh_Hans: End date
+  human_description:
+    en_US: End date in YYYY-MM-DD format.
+    zh_Hans: End date in YYYY-MM-DD format.
+  llm_description: End date in YYYY-MM-DD format.
+  form: llm
+- name: countries
+  type: string
+  required: false
+  label:
+    en_US: Countries
+    zh_Hans: Countries
+  human_description:
+    en_US: 'Optional comma-separated codes: US, UK, DE, CA, NL, AU, IN, OT. Empty uses the user''s saved settings.'
+    zh_Hans: 'Optional comma-separated codes: US, UK, DE, CA, NL, AU, IN, OT. Empty uses the user''s saved settings.'
+  llm_description: 'Optional comma-separated codes: US, UK, DE, CA, NL, AU, IN, OT. Empty uses the user''s saved settings.'
+  form: llm
+extra:
+  python:
+    source: tools/holiday_list.py

@@ -1,0 +1,29 @@
+identity:
+  name: post_performance
+  author: socialpilotautomation
+  label:
+    en_US: Post Performance
+    zh_Hans: Post Performance
+description:
+  human:
+    en_US: Performance metrics (likes, comments, shares, views, reach, impressions) for ONE published post, by its post ID
+      from List Posts (delivered).
+    zh_Hans: Performance metrics (likes, comments, shares, views, reach, impressions) for ONE published post, by its post
+      ID from List Posts (delivered).
+  llm: Performance metrics (likes, comments, shares, views, reach, impressions) for ONE published post, by its post ID from
+    List Posts (delivered).
+parameters:
+- name: post_id
+  type: string
+  required: true
+  label:
+    en_US: Post ID
+    zh_Hans: Post ID
+  human_description:
+    en_US: UUID of a delivered post, from list_posts with status delivered.
+    zh_Hans: UUID of a delivered post, from list_posts with status delivered.
+  llm_description: UUID of a delivered post, from list_posts with status delivered.
+  form: llm
+extra:
+  python:
+    source: tools/post_performance.py

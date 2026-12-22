@@ -1,0 +1,166 @@
+identity:
+  name: list_posts
+  author: socialpilotautomation
+  label:
+    en_US: List Posts
+    zh_Hans: List Posts
+description:
+  human:
+    en_US: 'Lists SocialPilot posts by status: queued (scheduled), delivered (published), error (failed to publish) or unscheduled
+      (scheduled time passed). Paginated, with filters.'
+    zh_Hans: 'Lists SocialPilot posts by status: queued (scheduled), delivered (published), error (failed to publish) or unscheduled
+      (scheduled time passed). Paginated, with filters.'
+  llm: 'Lists SocialPilot posts by status: queued (scheduled), delivered (published), error (failed to publish) or unscheduled
+    (scheduled time passed). Paginated, with filters.'
+parameters:
+- name: status
+  type: select
+  required: true
+  label:
+    en_US: Status
+    zh_Hans: Status
+  human_description:
+    en_US: queued, delivered, error or unscheduled.
+    zh_Hans: queued, delivered, error or unscheduled.
+  llm_description: queued, delivered, error or unscheduled.
+  form: llm
+  default: queued
+  options:
+  - value: queued
+    label:
+      en_US: Queued / scheduled
+      zh_Hans: Queued / scheduled
+  - value: delivered
+    label:
+      en_US: Delivered / published
+      zh_Hans: Delivered / published
+  - value: error
+    label:
+      en_US: Failed
+      zh_Hans: Failed
+  - value: unscheduled
+    label:
+      en_US: Unscheduled (time passed)
+      zh_Hans: Unscheduled (time passed)
+- name: q
+  type: string
+  required: false
+  label:
+    en_US: Search
+    zh_Hans: Search
+  human_description:
+    en_US: Optional search text matched against the post text.
+    zh_Hans: Optional search text matched against the post text.
+  llm_description: Optional search text matched against the post text.
+  form: llm
+- name: account
+  type: string
+  required: false
+  label:
+    en_US: Account login IDs
+    zh_Hans: Account login IDs
+  human_description:
+    en_US: Optional comma-separated loginIds.
+    zh_Hans: Optional comma-separated loginIds.
+  llm_description: Optional comma-separated loginIds.
+  form: llm
+- name: platform
+  type: string
+  required: false
+  label:
+    en_US: Platform
+    zh_Hans: Platform
+  human_description:
+    en_US: 'Optional platform filter: names or IDs, comma-separated. Names: twitter, linkedin_profile, facebook, linkedin_page,
+      pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+    zh_Hans: 'Optional platform filter: names or IDs, comma-separated. Names: twitter, linkedin_profile, facebook, linkedin_page,
+      pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+  llm_description: 'Optional platform filter: names or IDs, comma-separated. Names: twitter, linkedin_profile, facebook, linkedin_page,
+    pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+  form: llm
+- name: start_date
+  type: string
+  required: false
+  label:
+    en_US: Start date
+    zh_Hans: Start date
+  human_description:
+    en_US: Optional start date in YYYY-MM-DD format.
+    zh_Hans: Optional start date in YYYY-MM-DD format.
+  llm_description: Optional start date in YYYY-MM-DD format.
+  form: llm
+- name: end_date
+  type: string
+  required: false
+  label:
+    en_US: End date
+    zh_Hans: End date
+  human_description:
+    en_US: Optional end date in YYYY-MM-DD format.
+    zh_Hans: Optional end date in YYYY-MM-DD format.
+  llm_description: Optional end date in YYYY-MM-DD format.
+  form: llm
+- name: group_id
+  type: string
+  required: false
+  label:
+    en_US: Group ID
+    zh_Hans: Group ID
+  human_description:
+    en_US: 'Queued posts only: optional group UUID.'
+    zh_Hans: 'Queued posts only: optional group UUID.'
+  llm_description: 'Queued posts only: optional group UUID.'
+  form: llm
+- name: post_type
+  type: select
+  required: false
+  label:
+    en_US: Post type
+    zh_Hans: Post type
+  human_description:
+    en_US: 'Queued posts only: I (image), T (text), V (video) or L (link).'
+    zh_Hans: 'Queued posts only: I (image), T (text), V (video) or L (link).'
+  llm_description: 'Queued posts only: I (image), T (text), V (video) or L (link).'
+  form: llm
+  options:
+  - value: I
+    label:
+      en_US: Image
+      zh_Hans: Image
+  - value: T
+    label:
+      en_US: Text
+      zh_Hans: Text
+  - value: V
+    label:
+      en_US: Video
+      zh_Hans: Video
+  - value: L
+    label:
+      en_US: Link
+      zh_Hans: Link
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: Page
+    zh_Hans: Page
+  human_description:
+    en_US: Optional page number, starting at 1.
+    zh_Hans: Optional page number, starting at 1.
+  llm_description: Optional page number, starting at 1.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+    zh_Hans: Limit
+  human_description:
+    en_US: Optional number of results per page (server default 100 for queued, 10 otherwise).
+    zh_Hans: Optional number of results per page (server default 100 for queued, 10 otherwise).
+  llm_description: Optional number of results per page (server default 100 for queued, 10 otherwise).
+  form: llm
+extra:
+  python:
+    source: tools/list_posts.py

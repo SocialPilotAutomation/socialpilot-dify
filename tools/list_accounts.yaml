@@ -1,0 +1,98 @@
+identity:
+  name: list_accounts
+  author: socialpilotautomation
+  label:
+    en_US: List Accounts
+    zh_Hans: List Accounts
+description:
+  human:
+    en_US: Lists the social media accounts connected to the SocialPilot workspace, with their loginIds. Paginated; filter
+      by username, group, client, team member or platform.
+    zh_Hans: Lists the social media accounts connected to the SocialPilot workspace, with their loginIds. Paginated; filter
+      by username, group, client, team member or platform.
+  llm: Lists the social media accounts connected to the SocialPilot workspace, with their loginIds. Paginated; filter by username,
+    group, client, team member or platform.
+parameters:
+- name: q
+  type: string
+  required: false
+  label:
+    en_US: Search
+    zh_Hans: Search
+  human_description:
+    en_US: Optional search text matched against the account username.
+    zh_Hans: Optional search text matched against the account username.
+  llm_description: Optional search text matched against the account username.
+  form: llm
+- name: platform
+  type: string
+  required: false
+  label:
+    en_US: Platform
+    zh_Hans: Platform
+  human_description:
+    en_US: 'Optional platform filter: names or IDs, comma-separated. Names: twitter, linkedin_profile, facebook, linkedin_page,
+      pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+    zh_Hans: 'Optional platform filter: names or IDs, comma-separated. Names: twitter, linkedin_profile, facebook, linkedin_page,
+      pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+  llm_description: 'Optional platform filter: names or IDs, comma-separated. Names: twitter, linkedin_profile, facebook, linkedin_page,
+    pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+  form: llm
+- name: group_id
+  type: string
+  required: false
+  label:
+    en_US: Group ID
+    zh_Hans: Group ID
+  human_description:
+    en_US: Optional group UUID from list_groups.
+    zh_Hans: Optional group UUID from list_groups.
+  llm_description: Optional group UUID from list_groups.
+  form: llm
+- name: client_id
+  type: number
+  required: false
+  label:
+    en_US: Client ID
+    zh_Hans: Client ID
+  human_description:
+    en_US: Optional numeric client id (companyId).
+    zh_Hans: Optional numeric client id (companyId).
+  llm_description: Optional numeric client id (companyId).
+  form: llm
+- name: team
+  type: string
+  required: false
+  label:
+    en_US: Team member IDs
+    zh_Hans: Team member IDs
+  human_description:
+    en_US: Optional comma-separated team member ids (companyId).
+    zh_Hans: Optional comma-separated team member ids (companyId).
+  llm_description: Optional comma-separated team member ids (companyId).
+  form: llm
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: Page
+    zh_Hans: Page
+  human_description:
+    en_US: Optional page number, starting at 1.
+    zh_Hans: Optional page number, starting at 1.
+  llm_description: Optional page number, starting at 1.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+    zh_Hans: Limit
+  human_description:
+    en_US: Optional number of results per page (server default 50).
+    zh_Hans: Optional number of results per page (server default 50).
+  llm_description: Optional number of results per page (server default 50).
+  form: llm
+extra:
+  python:
+    source: tools/list_accounts.py

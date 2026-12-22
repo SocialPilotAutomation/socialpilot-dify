@@ -1,0 +1,48 @@
+identity:
+  name: list_groups
+  author: socialpilotautomation
+  label:
+    en_US: List Groups
+    zh_Hans: List Groups
+description:
+  human:
+    en_US: Lists the user's account groups, each with its groupId and name. Paginated; search by group name.
+    zh_Hans: Lists the user's account groups, each with its groupId and name. Paginated; search by group name.
+  llm: Lists the user's account groups, each with its groupId and name. Paginated; search by group name.
+parameters:
+- name: q
+  type: string
+  required: false
+  label:
+    en_US: Search
+    zh_Hans: Search
+  human_description:
+    en_US: Optional search text matched against the group name.
+    zh_Hans: Optional search text matched against the group name.
+  llm_description: Optional search text matched against the group name.
+  form: llm
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: Page
+    zh_Hans: Page
+  human_description:
+    en_US: Optional page number, starting at 1.
+    zh_Hans: Optional page number, starting at 1.
+  llm_description: Optional page number, starting at 1.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+    zh_Hans: Limit
+  human_description:
+    en_US: Optional number of results per page (server default 10).
+    zh_Hans: Optional number of results per page (server default 10).
+  llm_description: Optional number of results per page (server default 10).
+  form: llm
+extra:
+  python:
+    source: tools/list_groups.py

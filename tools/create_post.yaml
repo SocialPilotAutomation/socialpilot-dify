@@ -1,0 +1,167 @@
+identity:
+  name: create_post
+  author: socialpilotautomation
+  label:
+    en_US: Create Post
+    zh_Hans: Create Post
+description:
+  human:
+    en_US: 'Creates a post in SocialPilot on one or more accounts: add to queue, share now, share next, or schedule. Types:
+      text, image, article, document (LinkedIn PDF). Instagram and Pinterest need an image.'
+    zh_Hans: 'Creates a post in SocialPilot on one or more accounts: add to queue, share now, share next, or schedule. Types:
+      text, image, article, document (LinkedIn PDF). Instagram and Pinterest need an image.'
+  llm: 'Creates a post in SocialPilot on one or more accounts: add to queue, share now, share next, or schedule. Types: text,
+    image, article, document (LinkedIn PDF). Instagram and Pinterest need an image.'
+parameters:
+- name: post_type
+  type: select
+  required: true
+  label:
+    en_US: Post type
+    zh_Hans: Post type
+  human_description:
+    en_US: text, image, article or document (document = LinkedIn PDF only).
+    zh_Hans: text, image, article or document (document = LinkedIn PDF only).
+  llm_description: text, image, article or document (document = LinkedIn PDF only).
+  form: llm
+  default: text
+  options:
+  - value: text
+    label:
+      en_US: Text
+      zh_Hans: Text
+  - value: image
+    label:
+      en_US: Image
+      zh_Hans: Image
+  - value: article
+    label:
+      en_US: Article / link
+      zh_Hans: Article / link
+  - value: document
+    label:
+      en_US: Document (LinkedIn PDF)
+      zh_Hans: Document (LinkedIn PDF)
+- name: login_ids
+  type: string
+  required: true
+  label:
+    en_US: Account login IDs
+    zh_Hans: Account login IDs
+  human_description:
+    en_US: Comma-separated loginIds of the accounts, e.g. 12345,67890.
+    zh_Hans: Comma-separated loginIds of the accounts, e.g. 12345,67890.
+  llm_description: Comma-separated numeric loginIds of the target accounts, from list_accounts.
+  form: llm
+- name: content
+  type: string
+  required: false
+  label:
+    en_US: Text / caption
+    zh_Hans: Text / caption
+  human_description:
+    en_US: The post text (required for text posts; optional caption for image, article and document posts).
+    zh_Hans: The post text (required for text posts; optional caption for image, article and document posts).
+  llm_description: The post text (required for text posts; optional caption for image, article and document posts).
+  form: llm
+- name: image_urls
+  type: string
+  required: false
+  label:
+    en_US: Image URLs
+    zh_Hans: Image URLs
+  human_description:
+    en_US: 'For image posts: comma-separated public image URLs. SocialPilot downloads them.'
+    zh_Hans: 'For image posts: comma-separated public image URLs. SocialPilot downloads them.'
+  llm_description: 'For image posts: comma-separated public image URLs. SocialPilot downloads them.'
+  form: llm
+- name: article_url
+  type: string
+  required: false
+  label:
+    en_US: Article URL
+    zh_Hans: Article URL
+  human_description:
+    en_US: 'For article posts: the link to share.'
+    zh_Hans: 'For article posts: the link to share.'
+  llm_description: 'For article posts: the link to share.'
+  form: llm
+- name: document_url
+  type: string
+  required: false
+  label:
+    en_US: Document URL
+    zh_Hans: Document URL
+  human_description:
+    en_US: 'For document posts: public URL of the PDF (LinkedIn only).'
+    zh_Hans: 'For document posts: public URL of the PDF (LinkedIn only).'
+  llm_description: 'For document posts: public URL of the PDF (LinkedIn only).'
+  form: llm
+- name: document_title
+  type: string
+  required: false
+  label:
+    en_US: Document title
+    zh_Hans: Document title
+  human_description:
+    en_US: 'For document posts: title, max 58 characters.'
+    zh_Hans: 'For document posts: title, max 58 characters.'
+  llm_description: 'For document posts: title, max 58 characters.'
+  form: llm
+- name: share_type
+  type: select
+  required: false
+  label:
+    en_US: When to publish
+    zh_Hans: When to publish
+  human_description:
+    en_US: queue (add to queue), now (share now), next (share next) or schedule (use schedule_time).
+    zh_Hans: queue (add to queue), now (share now), next (share next) or schedule (use schedule_time).
+  llm_description: queue (add to queue), now (share now), next (share next) or schedule (use schedule_time).
+  form: llm
+  default: queue
+  options:
+  - value: queue
+    label:
+      en_US: Add to queue
+      zh_Hans: Add to queue
+  - value: now
+    label:
+      en_US: Share now
+      zh_Hans: Share now
+  - value: next
+    label:
+      en_US: Share next
+      zh_Hans: Share next
+  - value: schedule
+    label:
+      en_US: Schedule
+      zh_Hans: Schedule
+- name: schedule_time
+  type: string
+  required: false
+  label:
+    en_US: Schedule time
+    zh_Hans: Schedule time
+  human_description:
+    en_US: 'For ''Schedule'': date and time as YYYY-MM-DD HH:mm, e.g. 2026-12-24 10:00. Several times: separate with commas.'
+    zh_Hans: 'For ''Schedule'': date and time as YYYY-MM-DD HH:mm, e.g. 2026-12-24 10:00. Several times: separate with commas.'
+  llm_description: 'Required when share_type is schedule: ''YYYY-MM-DD HH:mm'', e.g. ''2026-12-24 10:00''. Several times comma-separated.'
+  form: llm
+- name: first_comment
+  type: string
+  required: false
+  label:
+    en_US: First comment
+    zh_Hans: First comment
+  human_description:
+    en_US: Optional comment posted under the post after it publishes (Facebook Page, LinkedIn, Instagram Business). Max 2200
+      characters.
+    zh_Hans: Optional comment posted under the post after it publishes (Facebook Page, LinkedIn, Instagram Business). Max
+      2200 characters.
+  llm_description: Optional comment posted under the post after it publishes (Facebook Page, LinkedIn, Instagram Business).
+    Max 2200 characters.
+  form: llm
+extra:
+  python:
+    source: tools/create_post.py

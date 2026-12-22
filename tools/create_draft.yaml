@@ -1,0 +1,109 @@
+identity:
+  name: create_draft
+  author: socialpilotautomation
+  label:
+    en_US: Create Draft
+    zh_Hans: Create Draft
+description:
+  human:
+    en_US: Saves a new draft post in SocialPilot (text, image or article) for review before publishing. Nothing is published.
+    zh_Hans: Saves a new draft post in SocialPilot (text, image or article) for review before publishing. Nothing is published.
+  llm: Saves a new draft post in SocialPilot (text, image or article) for review before publishing. Nothing is published.
+parameters:
+- name: post_type
+  type: select
+  required: true
+  label:
+    en_US: Draft type
+    zh_Hans: Draft type
+  human_description:
+    en_US: text, image or article.
+    zh_Hans: text, image or article.
+  llm_description: text, image or article.
+  form: llm
+  default: text
+  options:
+  - value: text
+    label:
+      en_US: Text
+      zh_Hans: Text
+  - value: image
+    label:
+      en_US: Image
+      zh_Hans: Image
+  - value: article
+    label:
+      en_US: Article / link
+      zh_Hans: Article / link
+- name: login_ids
+  type: string
+  required: true
+  label:
+    en_US: Account login IDs
+    zh_Hans: Account login IDs
+  human_description:
+    en_US: Comma-separated loginIds of the accounts, e.g. 12345,67890.
+    zh_Hans: Comma-separated loginIds of the accounts, e.g. 12345,67890.
+  llm_description: Comma-separated numeric loginIds of the target accounts, from list_accounts.
+  form: llm
+- name: content
+  type: string
+  required: false
+  label:
+    en_US: Text / caption
+    zh_Hans: Text / caption
+  human_description:
+    en_US: The post text (required for text posts; optional caption for image, article and document posts).
+    zh_Hans: The post text (required for text posts; optional caption for image, article and document posts).
+  llm_description: The post text (required for text posts; optional caption for image, article and document posts).
+  form: llm
+- name: image_urls
+  type: string
+  required: false
+  label:
+    en_US: Image URLs
+    zh_Hans: Image URLs
+  human_description:
+    en_US: 'For image posts: comma-separated public image URLs. SocialPilot downloads them.'
+    zh_Hans: 'For image posts: comma-separated public image URLs. SocialPilot downloads them.'
+  llm_description: 'For image posts: comma-separated public image URLs. SocialPilot downloads them.'
+  form: llm
+- name: article_url
+  type: string
+  required: false
+  label:
+    en_US: Article URL
+    zh_Hans: Article URL
+  human_description:
+    en_US: 'For article posts: the link to share.'
+    zh_Hans: 'For article posts: the link to share.'
+  llm_description: 'For article posts: the link to share.'
+  form: llm
+- name: schedule_time
+  type: string
+  required: false
+  label:
+    en_US: Planned time
+    zh_Hans: Planned time
+  human_description:
+    en_US: Optional planned time 'YYYY-MM-DD HH:mm', saved with the draft.
+    zh_Hans: Optional planned time 'YYYY-MM-DD HH:mm', saved with the draft.
+  llm_description: Optional planned time 'YYYY-MM-DD HH:mm', saved with the draft.
+  form: llm
+- name: first_comment
+  type: string
+  required: false
+  label:
+    en_US: First comment
+    zh_Hans: First comment
+  human_description:
+    en_US: Optional comment posted under the post after it publishes (Facebook Page, LinkedIn, Instagram Business). Max 2200
+      characters.
+    zh_Hans: Optional comment posted under the post after it publishes (Facebook Page, LinkedIn, Instagram Business). Max
+      2200 characters.
+  llm_description: Optional comment posted under the post after it publishes (Facebook Page, LinkedIn, Instagram Business).
+    Max 2200 characters.
+  form: llm
+extra:
+  python:
+    source: tools/create_draft.py

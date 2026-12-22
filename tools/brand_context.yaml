@@ -1,0 +1,30 @@
+identity:
+  name: brand_context
+  author: socialpilotautomation
+  label:
+    en_US: Brand Voice
+    zh_Hans: Brand Voice
+description:
+  human:
+    en_US: Returns brand voice context (tone, style, vocabulary) learned from the user's past posts, for one account or all
+      accounts. Use it before writing posts.
+    zh_Hans: Returns brand voice context (tone, style, vocabulary) learned from the user's past posts, for one account or
+      all accounts. Use it before writing posts.
+  llm: Returns brand voice context (tone, style, vocabulary) learned from the user's past posts, for one account or all accounts.
+    Use it before writing posts.
+parameters:
+- name: login_id
+  type: string
+  required: false
+  label:
+    en_US: Account login ID
+    zh_Hans: Account login ID
+  human_description:
+    en_US: loginId of one account, or 'all' (default).
+    zh_Hans: loginId of one account, or 'all' (default).
+  llm_description: loginId of one account, or 'all' (default).
+  form: llm
+  default: all
+extra:
+  python:
+    source: tools/brand_context.py

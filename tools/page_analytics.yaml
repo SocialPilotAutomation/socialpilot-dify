@@ -1,0 +1,98 @@
+identity:
+  name: page_analytics
+  author: socialpilotautomation
+  label:
+    en_US: Page Analytics
+    zh_Hans: Page Analytics
+description:
+  human:
+    en_US: 'Account-level analytics for one account (Facebook, Instagram, LinkedIn, X, YouTube, TikTok, Google Business Profile):
+      overview totals, the per-post list (report_type post), or detail cards for chosen topics. Data is available up to yesterday.'
+    zh_Hans: 'Account-level analytics for one account (Facebook, Instagram, LinkedIn, X, YouTube, TikTok, Google Business
+      Profile): overview totals, the per-post list (report_type post), or detail cards for chosen topics. Data is available
+      up to yesterday.'
+  llm: 'Account-level analytics for one account (Facebook, Instagram, LinkedIn, X, YouTube, TikTok, Google Business Profile):
+    overview totals, the per-post list (report_type post), or detail cards for chosen topics. Data is available up to yesterday.'
+parameters:
+- name: login_id
+  type: number
+  required: true
+  label:
+    en_US: Account login ID
+    zh_Hans: Account login ID
+  human_description:
+    en_US: loginId of the account.
+    zh_Hans: loginId of the account.
+  llm_description: loginId of the account.
+  form: llm
+- name: start_date
+  type: string
+  required: false
+  label:
+    en_US: Start date
+    zh_Hans: Start date
+  human_description:
+    en_US: 'Start date (default: 30 days ago) in YYYY-MM-DD format.'
+    zh_Hans: 'Start date (default: 30 days ago) in YYYY-MM-DD format.'
+  llm_description: 'Start date (default: 30 days ago) in YYYY-MM-DD format.'
+  form: llm
+- name: end_date
+  type: string
+  required: false
+  label:
+    en_US: End date
+    zh_Hans: End date
+  human_description:
+    en_US: 'End date (default and latest: yesterday) in YYYY-MM-DD format.'
+    zh_Hans: 'End date (default and latest: yesterday) in YYYY-MM-DD format.'
+  llm_description: 'End date (default and latest: yesterday) in YYYY-MM-DD format.'
+  form: llm
+- name: report_type
+  type: select
+  required: false
+  label:
+    en_US: Report
+    zh_Hans: Report
+  human_description:
+    en_US: profile for overview totals, post for the per-post list with each post's numbers.
+    zh_Hans: profile for overview totals, post for the per-post list with each post's numbers.
+  llm_description: profile for overview totals, post for the per-post list with each post's numbers.
+  form: llm
+  default: profile
+  options:
+  - value: profile
+    label:
+      en_US: Overview totals
+      zh_Hans: Overview totals
+  - value: post
+    label:
+      en_US: Per-post list
+      zh_Hans: Per-post list
+- name: topics
+  type: string
+  required: false
+  label:
+    en_US: Topics
+    zh_Hans: Topics
+  human_description:
+    en_US: 'Optional, up to 4, comma-separated, returns detail cards instead of totals: followers, reach, views, engagement,
+      audience, clicks, reviews, publishing, performance, hashtags, overview.'
+    zh_Hans: 'Optional, up to 4, comma-separated, returns detail cards instead of totals: followers, reach, views, engagement,
+      audience, clicks, reviews, publishing, performance, hashtags, overview.'
+  llm_description: 'Optional, up to 4, comma-separated, returns detail cards instead of totals: followers, reach, views, engagement,
+    audience, clicks, reviews, publishing, performance, hashtags, overview.'
+  form: llm
+- name: content
+  type: string
+  required: false
+  label:
+    en_US: Content
+    zh_Hans: Content
+  human_description:
+    en_US: 'Optional with topics, up to 2: profile, posts, reels, stories.'
+    zh_Hans: 'Optional with topics, up to 2: profile, posts, reels, stories.'
+  llm_description: 'Optional with topics, up to 2: profile, posts, reels, stories.'
+  form: llm
+extra:
+  python:
+    source: tools/page_analytics.py

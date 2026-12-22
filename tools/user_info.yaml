@@ -1,0 +1,15 @@
+identity:
+  name: user_info
+  author: socialpilotautomation
+  label:
+    en_US: User Info
+    zh_Hans: User Info
+description:
+  human:
+    en_US: Returns the signed-in SocialPilot user's information, like id, email and username.
+    zh_Hans: Returns the signed-in SocialPilot user's information, like id, email and username.
+  llm: Returns the signed-in SocialPilot user's information, like id, email and username.
+parameters: []
+extra:
+  python:
+    source: tools/user_info.py

@@ -1,0 +1,47 @@
+identity:
+  name: get_post
+  author: socialpilotautomation
+  label:
+    en_US: Get Post or Draft
+    zh_Hans: Get Post or Draft
+description:
+  human:
+    en_US: Gets the full details of one SocialPilot post (by post ID) or draft (by draft ID).
+    zh_Hans: Gets the full details of one SocialPilot post (by post ID) or draft (by draft ID).
+  llm: Gets the full details of one SocialPilot post (by post ID) or draft (by draft ID).
+parameters:
+- name: post_id
+  type: string
+  required: true
+  label:
+    en_US: Post or draft ID
+    zh_Hans: Post or draft ID
+  human_description:
+    en_US: The post ID (UUID) or draft ID.
+    zh_Hans: The post ID (UUID) or draft ID.
+  llm_description: The post ID (UUID) or draft ID.
+  form: llm
+- name: kind
+  type: select
+  required: false
+  label:
+    en_US: Type
+    zh_Hans: Type
+  human_description:
+    en_US: post or draft.
+    zh_Hans: post or draft.
+  llm_description: post or draft.
+  form: llm
+  default: post
+  options:
+  - value: post
+    label:
+      en_US: Post
+      zh_Hans: Post
+  - value: draft
+    label:
+      en_US: Draft
+      zh_Hans: Draft
+extra:
+  python:
+    source: tools/get_post.py

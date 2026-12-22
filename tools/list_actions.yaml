@@ -1,0 +1,18 @@
+identity:
+  name: list_actions
+  author: socialpilotautomation
+  label:
+    en_US: List Actions (advanced)
+    zh_Hans: List Actions (advanced)
+description:
+  human:
+    en_US: Lists every action the SocialPilot server offers, with its input schema. Use with Run Action for actions this plugin
+      has no dedicated tool for.
+    zh_Hans: Lists every action the SocialPilot server offers, with its input schema. Use with Run Action for actions this
+      plugin has no dedicated tool for.
+  llm: Lists every action the SocialPilot server offers, with its input schema. Use with Run Action for actions this plugin
+    has no dedicated tool for.
+parameters: []
+extra:
+  python:
+    source: tools/list_actions.py

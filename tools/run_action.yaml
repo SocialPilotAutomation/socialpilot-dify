@@ -1,0 +1,37 @@
+identity:
+  name: run_action
+  author: socialpilotautomation
+  label:
+    en_US: Run Action (advanced)
+    zh_Hans: Run Action (advanced)
+description:
+  human:
+    en_US: Runs any SocialPilot action by name with raw JSON arguments. Use List Actions first to see names and schemas.
+    zh_Hans: Runs any SocialPilot action by name with raw JSON arguments. Use List Actions first to see names and schemas.
+  llm: Runs any SocialPilot action by name with raw JSON arguments. Use List Actions first to see names and schemas.
+parameters:
+- name: action
+  type: string
+  required: true
+  label:
+    en_US: Action name
+    zh_Hans: Action name
+  human_description:
+    en_US: Exact SocialPilot action name from list_actions, e.g. QueuedPosts.
+    zh_Hans: Exact SocialPilot action name from list_actions, e.g. QueuedPosts.
+  llm_description: Exact SocialPilot action name from list_actions, e.g. QueuedPosts.
+  form: llm
+- name: arguments
+  type: string
+  required: false
+  label:
+    en_US: Arguments (JSON)
+    zh_Hans: Arguments (JSON)
+  human_description:
+    en_US: JSON object of arguments matching the action's input schema.
+    zh_Hans: JSON object of arguments matching the action's input schema.
+  llm_description: JSON object of arguments matching the action's input schema.
+  form: llm
+extra:
+  python:
+    source: tools/run_action.py

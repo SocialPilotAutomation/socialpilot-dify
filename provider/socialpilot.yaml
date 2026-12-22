@@ -1,0 +1,93 @@
+identity:
+  author: socialpilotautomation
+  name: socialpilot
+  label:
+    en_US: SocialPilot
+    zh_Hans: SocialPilot
+  description:
+    en_US: Create, schedule and track social media posts in SocialPilot.
+    zh_Hans: Create, schedule and track social media posts in SocialPilot.
+  icon: icon.svg
+  tags:
+  - social
+  - productivity
+credentials_for_provider:
+  socialpilot_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: SocialPilot API key
+      zh_Hans: SocialPilot API key
+    placeholder:
+      en_US: Paste your SocialPilot API key
+      zh_Hans: Paste your SocialPilot API key
+    help:
+      en_US: 'Quickest for your own account: SocialPilot > profile icon > Security > API Key. Use OAuth instead when other
+        people connect their own SocialPilot accounts.'
+      zh_Hans: 'Quickest for your own account: SocialPilot > profile icon > Security > API Key. Use OAuth instead when other
+        people connect their own SocialPilot accounts.'
+    url: https://help.socialpilot.co/article/885-socialpilot-mcp-server-and-supported-integrations
+oauth_schema:
+  client_schema:
+  - name: client_id
+    type: secret-input
+    required: true
+    label:
+      en_US: Client ID
+      zh_Hans: Client ID
+    placeholder:
+      en_US: SocialPilot OAuth client ID
+      zh_Hans: SocialPilot OAuth client ID
+    help:
+      en_US: Register an OAuth client with SocialPilot using the Redirect URI shown here (see README).
+      zh_Hans: Register an OAuth client with SocialPilot using the Redirect URI shown here (see README).
+    url: https://mcp.socialpilot.co/.well-known/oauth-authorization-server
+  - name: client_secret
+    type: secret-input
+    required: true
+    label:
+      en_US: Client secret
+      zh_Hans: Client secret
+    placeholder:
+      en_US: SocialPilot OAuth client secret
+      zh_Hans: SocialPilot OAuth client secret
+  - name: scope
+    type: text-input
+    required: false
+    default: openid email
+    label:
+      en_US: Scopes
+      zh_Hans: Scopes
+    help:
+      en_US: Space-separated. Leave as is unless your client needs other scopes.
+      zh_Hans: Space-separated. Leave as is unless your client needs other scopes.
+  credentials_schema:
+  - name: access_token
+    type: secret-input
+    label:
+      en_US: Access token
+      zh_Hans: Access token
+  - name: refresh_token
+    type: secret-input
+    label:
+      en_US: Refresh token
+      zh_Hans: Refresh token
+tools:
+- tools/user_info.yaml
+- tools/list_accounts.yaml
+- tools/list_groups.yaml
+- tools/create_post.yaml
+- tools/create_draft.yaml
+- tools/list_posts.yaml
+- tools/list_drafts.yaml
+- tools/get_post.yaml
+- tools/empty_schedule_days.yaml
+- tools/holiday_list.yaml
+- tools/page_analytics.yaml
+- tools/post_performance.yaml
+- tools/brand_context.yaml
+- tools/list_actions.yaml
+- tools/run_action.yaml
+extra:
+  python:
+    source: provider/socialpilot.py

@@ -1,0 +1,95 @@
+identity:
+  name: list_drafts
+  author: socialpilotautomation
+  label:
+    en_US: List Drafts
+    zh_Hans: List Drafts
+description:
+  human:
+    en_US: Lists draft posts in the SocialPilot workspace. Paginated; filter by text, account, platform and dates.
+    zh_Hans: Lists draft posts in the SocialPilot workspace. Paginated; filter by text, account, platform and dates.
+  llm: Lists draft posts in the SocialPilot workspace. Paginated; filter by text, account, platform and dates.
+parameters:
+- name: q
+  type: string
+  required: false
+  label:
+    en_US: Search
+    zh_Hans: Search
+  human_description:
+    en_US: Optional search text matched against the draft text.
+    zh_Hans: Optional search text matched against the draft text.
+  llm_description: Optional search text matched against the draft text.
+  form: llm
+- name: account
+  type: number
+  required: false
+  label:
+    en_US: Account login ID
+    zh_Hans: Account login ID
+  human_description:
+    en_US: Optional single account loginId.
+    zh_Hans: Optional single account loginId.
+  llm_description: Optional single account loginId.
+  form: llm
+- name: platform
+  type: string
+  required: false
+  label:
+    en_US: Platform
+    zh_Hans: Platform
+  human_description:
+    en_US: 'Optional single platform name or ID. names or IDs, comma-separated. Names: twitter, linkedin_profile, facebook,
+      linkedin_page, pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+    zh_Hans: 'Optional single platform name or ID. names or IDs, comma-separated. Names: twitter, linkedin_profile, facebook,
+      linkedin_page, pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+  llm_description: 'Optional single platform name or ID. names or IDs, comma-separated. Names: twitter, linkedin_profile,
+    facebook, linkedin_page, pinterest, instagram_personal, gbp, tiktok, instagram, youtube, threads, bluesky.'
+  form: llm
+- name: start_date
+  type: string
+  required: false
+  label:
+    en_US: Start date
+    zh_Hans: Start date
+  human_description:
+    en_US: Optional start date in YYYY-MM-DD format.
+    zh_Hans: Optional start date in YYYY-MM-DD format.
+  llm_description: Optional start date in YYYY-MM-DD format.
+  form: llm
+- name: end_date
+  type: string
+  required: false
+  label:
+    en_US: End date
+    zh_Hans: End date
+  human_description:
+    en_US: Optional end date in YYYY-MM-DD format.
+    zh_Hans: Optional end date in YYYY-MM-DD format.
+  llm_description: Optional end date in YYYY-MM-DD format.
+  form: llm
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: Page
+    zh_Hans: Page
+  human_description:
+    en_US: Optional page number, starting at 1.
+    zh_Hans: Optional page number, starting at 1.
+  llm_description: Optional page number, starting at 1.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+    zh_Hans: Limit
+  human_description:
+    en_US: Optional number of results per page (server default 10).
+    zh_Hans: Optional number of results per page (server default 10).
+  llm_description: Optional number of results per page (server default 10).
+  form: llm
+extra:
+  python:
+    source: tools/list_drafts.py

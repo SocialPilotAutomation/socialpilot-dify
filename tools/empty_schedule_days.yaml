@@ -1,0 +1,51 @@
+identity:
+  name: empty_schedule_days
+  author: socialpilotautomation
+  label:
+    en_US: Empty Schedule Days
+    zh_Hans: Empty Schedule Days
+description:
+  human:
+    en_US: Returns the dates within a date range on which no posts are scheduled, optionally for specific accounts. Useful
+      for filling content gaps.
+    zh_Hans: Returns the dates within a date range on which no posts are scheduled, optionally for specific accounts. Useful
+      for filling content gaps.
+  llm: Returns the dates within a date range on which no posts are scheduled, optionally for specific accounts. Useful for
+    filling content gaps.
+parameters:
+- name: start_date
+  type: string
+  required: true
+  label:
+    en_US: Start date
+    zh_Hans: Start date
+  human_description:
+    en_US: Start date in YYYY-MM-DD format.
+    zh_Hans: Start date in YYYY-MM-DD format.
+  llm_description: Start date in YYYY-MM-DD format.
+  form: llm
+- name: end_date
+  type: string
+  required: true
+  label:
+    en_US: End date
+    zh_Hans: End date
+  human_description:
+    en_US: End date (today or later) in YYYY-MM-DD format.
+    zh_Hans: End date (today or later) in YYYY-MM-DD format.
+  llm_description: End date (today or later) in YYYY-MM-DD format.
+  form: llm
+- name: account
+  type: string
+  required: false
+  label:
+    en_US: Account login IDs
+    zh_Hans: Account login IDs
+  human_description:
+    en_US: Optional comma-separated loginIds.
+    zh_Hans: Optional comma-separated loginIds.
+  llm_description: Optional comma-separated loginIds.
+  form: llm
+extra:
+  python:
+    source: tools/empty_schedule_days.py

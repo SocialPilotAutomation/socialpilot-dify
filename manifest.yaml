@@ -1,0 +1,43 @@
+version: 0.0.1
+type: plugin
+author: socialpilotautomation
+name: socialpilot
+label:
+  en_US: SocialPilot
+  zh_Hans: SocialPilot
+description:
+  en_US: Create, schedule, draft and monitor social media posts across your SocialPilot accounts (Facebook, Instagram, LinkedIn,
+    X, TikTok, Pinterest, YouTube and more) from Dify apps and agents.
+  zh_Hans: Create, schedule, draft and monitor social media posts across your SocialPilot accounts (Facebook, Instagram, LinkedIn,
+    X, TikTok, Pinterest, YouTube and more) from Dify apps and agents.
+icon: icon.svg
+tags:
+- social
+- productivity
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+  - provider/socialpilot.yaml
+meta:
+  version: 0.0.1
+  arch:
+  - amd64
+  - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+  minimum_dify_version: 1.7.0
+created_at: '2026-12-21T00:00:00+00:00'
+privacy: PRIVACY.md
+repo: https://github.com/SocialPilotAutomation/socialpilot-dify
+contact: sankalp.uprit@group.one
+network:
+  domains:
+  - mcp.socialpilot.co
+  - secure.socialpilot.co
+verified: false
